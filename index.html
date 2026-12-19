@@ -1,37 +1,585 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RCIB ITEM CONDITION QC</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RCIB ITEM CONDITION QC</title>
+
 <style>
-:root{--bg:#fce8f0;--panel:rgba(255,255,255,.86);--line:rgba(119,62,91,.20);--muted:#76586a;--text:#382333;--blue:#a43f78;--green:#16865d;--red:#c43d52}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 12% 0%,#ffd2e2 0,transparent 40%),radial-gradient(ellipse at 92% 12%,#f4c9dc 0,transparent 34%),var(--bg);min-height:100vh}header{padding:18px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:rgba(255,247,251,.88);backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}.brand{font-weight:900;letter-spacing:.06em;font-size:clamp(16px,3vw,23px)}.brand small{display:block;color:var(--muted);font-weight:600;font-size:10px;letter-spacing:.16em;margin-top:5px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.55);color:var(--text)}button:hover{background:rgba(255,255,255,.8)}button.primary,.tab.active{background:#a7447d;border-color:#c66a9e;color:white}button:disabled{opacity:.45;cursor:not-allowed}main{width:min(1220px,calc(100% - 30px));margin:26px auto 55px}.intro{margin-bottom:20px}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:.16em;font-weight:800}.intro h1{font-size:clamp(27px,5vw,42px);margin:7px 0}.sub{color:var(--muted);margin:0;line-height:1.5}.receiving{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.receive-card{padding:22px;min-height:125px;text-align:left}.receive-card.active{outline:2px solid var(--blue);background:rgba(207,113,158,.18)}.receive-card .big{font-size:25px;font-weight:850}.receive-card p{color:var(--muted);margin:8px 0 0;font-size:13px}.symbol{font-size:23px;margin-bottom:10px}.glass{background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 55px #0002;backdrop-filter:blur(18px);border-radius:20px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}.toolbar input,.admin-form input,.admin-form select,.admin-form textarea{background:#fff8fb;color:var(--text);border:1px solid rgba(119,62,91,.25);border-radius:11px;padding:11px 12px;min-width:0}.toolbar input{flex:1;min-width:180px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}.section-head h2{margin:0;font-size:21px}.count{font-size:12px;color:var(--muted)}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:15px}.column{padding:15px;min-width:0}.column h3{margin:0 0 13px;display:flex;align-items:center;gap:8px;font-size:15px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.fresh .dot,.received .dot{background:var(--green)}.damage .dot,.notreceived .dot{background:var(--red)}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{border:1px solid var(--line);background:rgba(255,255,255,.78);border-radius:14px;overflow:hidden;min-width:0}.item img,.placeholder{width:100%;height:120px;object-fit:cover;display:block;background:linear-gradient(135deg,#f7d4e2,#f1c5d8)}.placeholder{display:grid;place-items:center;color:#a46d87;font-size:25px}.item-info{padding:9px}.item-name{font-size:13px;font-weight:750;overflow-wrap:anywhere}.item-desc,.pair-desc{font-size:11px;color:#65495a;line-height:1.4;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}.slotno{font-size:10px;color:var(--muted);margin-top:4px}.empty{color:var(--muted);font-size:12px;padding:13px;text-align:center;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}.search-pairs{display:grid;grid-template-columns:1fr;gap:12px;grid-column:1/-1}.pair-card{padding:13px}.pair-title{font-weight:800;font-size:15px;margin:0 0 10px;overflow-wrap:anywhere}.pair-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair-side{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.75)}.pair-side img,.pair-placeholder{width:100%;height:155px;object-fit:cover;display:block;background:linear-gradient(135deg,#f7d4e2,#f1c5d8)}.pair-placeholder{display:grid;place-items:center;color:#a46d87;font-size:24px}.pair-label{font-size:11px;font-weight:800;padding:8px 9px 0}.pair-desc{padding:5px 9px 9px}.points-wrap{margin:18px 0}.points-wrap h3{margin:0 0 10px;font-size:16px}.points{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.point{padding:13px;min-height:92px}.point b{display:block;color:var(--blue);font-size:12px;margin-bottom:7px}.point p{font-size:12px;color:#65495a;white-space:pre-wrap;margin:0}.admin{padding:17px;margin-top:24px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.admin h2{margin:0;font-size:18px}.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.admin-form input,.admin-form select,.admin-form textarea{width:100%}.admin-form .wide{grid-column:1/-1}.admin-form textarea{min-height:72px;resize:vertical}.hint,.status{font-size:12px;color:var(--muted);line-height:1.5}.status{margin-top:9px}.hidden{display:none!important}.footer{text-align:center;color:#8b6b7c;font-size:11px;margin-top:28px}@media(max-width:720px){header{padding:15px}.receiving,.gallery{grid-template-columns:1fr}.points{grid-template-columns:repeat(2,1fr)}.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.item img,.placeholder{height:105px}.pair-side img,.pair-placeholder{height:120px}}
-</style></head><body>
-<header><div class="brand">RCIB ITEM CONDITION QC<small>CREATED BY SATYAM TRIPATHI</small></div><button id="adminToggle">Admin login</button></header>
-<main><div class="intro"><div class="eyebrow">WAREHOUSE RECEIVING REFERENCE</div><h1>Item condition guide</h1><p class="sub">Search an item and compare the reference photos and descriptions.</p></div>
-<section class="receiving"><button class="glass receive-card active" data-receive="IWIT"><div class="symbol">▣</div><div class="big">IWIT</div><p>10 photo slots · Fresh and Damage</p></button><button class="glass receive-card" data-receive="RWIT"><div class="symbol">◫</div><div class="big">RWIT</div><p>Inward Bulk · Damage Area · Bad IWIT</p></button></section>
-<div class="toolbar"><input id="search" placeholder="Search item name or description…" aria-label="Search items"><span class="count" id="resultCount"></span></div>
-<div id="rwitTabs" class="tabs hidden"><button class="tab active" data-condition="Inward Bulk">Inward Bulk</button><button class="tab" data-condition="Damage Area">Damage Area</button><button class="tab" data-condition="Bad IWIT">Bad IWIT</button></div>
-<div id="bulkTabs" class="tabs hidden"><button class="tab active" data-category="Food">Food</button><button class="tab" data-category="Drinks">Drinks</button><button class="tab" data-category="Packaged Item">Packaged Item</button></div>
-<div class="section-head"><h2 id="galleryTitle">IWIT</h2><span class="count" id="slotCount">10 slots · 5 per side</span></div>
-<div id="pointsWrap" class="points-wrap hidden"><h3>Bad IWIT – QC points</h3><div class="points" id="pointsGrid"></div></div><div class="gallery" id="gallery"></div>
-<section id="adminPanel" class="glass admin hidden"><div class="admin-top"><h2>Admin photo manager</h2><button id="logoutBtn">Log out</button></div><p class="hint">Upload a photo into a numbered slot and add its item name and description. Employees can view all published entries. Keep your admin key private.</p>
-<form id="uploadForm" class="admin-form"><select id="upReceive" aria-label="Receive"><option>IWIT</option><option>RWIT</option></select><select id="upCondition" aria-label="Condition"><option>Inward Bulk</option><option>Damage Area</option><option>Bad IWIT</option></select><select id="upCategory" aria-label="Category"><option>Food</option><option>Drinks</option><option>Packaged Item</option><option>General</option></select><select id="upSide" aria-label="Side"></select><select id="upSlot" aria-label="Slot"></select><input id="upName" placeholder="Item name" required maxlength="100"><input id="upPhoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required><textarea id="upDescription" class="wide" placeholder="Description: what does this condition look like? (optional)" maxlength="4000"></textarea><button class="primary wide" type="submit">Upload / replace photo slot</button></form>
-<div class="hint" style="margin-top:12px">Bad IWIT QC points can also be edited below.</div><div id="pointEditor" class="admin-form"></div><button id="savePoints" class="primary" style="margin-top:10px">Save QC points</button><div id="adminStatus" class="status">Log in to enable uploads.</div></section><div class="footer">RCIB ITEM CONDITION QC · CREATED BY SATYAM TRIPATHI</div></main>
+:root{
+--bg:#fce8f0;
+--panel:rgba(255,255,255,.86);
+--line:rgba(119,62,91,.20);
+--muted:#76586a;
+--text:#382333;
+--blue:#a43f78;
+--green:#16865d;
+--red:#c43d52
+}
+*{box-sizing:border-box}
+body{
+margin:0;font-family:Inter,system-ui,Arial,sans-serif;
+color:var(--text);
+background:radial-gradient(ellipse at 12% 0%,#ffd2e2 0,transparent 40%),radial-gradient(ellipse at 92% 12%,#f4c9dc 0,transparent 34%),var(--bg);
+min-height:100vh
+}
+header{
+padding:18px clamp(16px,4vw,48px);
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;border-bottom:1px solid var(--line);
+background:rgba(255,247,251,.88);
+backdrop-filter:blur(18px);
+position:sticky;top:0;z-index:5
+}
+.brand{font-weight:900;letter-spacing:.06em;font-size:clamp(16px,3vw,23px)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:10px;letter-spacing:.16em;margin-top:5px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.55);color:var(--text)}
+button:hover{background:rgba(255,255,255,.8)}
+button.primary,.tab.active{background:#a7447d;border-color:#c66a9e;color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{width:min(1220px,calc(100% - 30px));margin:26px auto 55px}
+.intro{margin-bottom:20px}
+.eyebrow{color:var(--blue);font-size:11px;letter-spacing:.16em;font-weight:800}
+.intro h1{font-size:clamp(27px,5vw,42px);margin:7px 0}
+.sub{color:var(--muted);margin:0;line-height:1.5}
+.receiving{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.receive-card{padding:22px;min-height:125px;text-align:left}
+.receive-card.active{outline:2px solid var(--blue);background:rgba(207,113,158,.18)}
+.receive-card .big{font-size:25px;font-weight:850}
+.receive-card p{color:var(--muted);margin:8px 0 0;font-size:13px}
+.symbol{font-size:23px;margin-bottom:10px}
+.glass{background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 55px #0002;backdrop-filter:blur(18px);border-radius:20px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.toolbar input,.admin-form input,.admin-form select,.admin-form textarea{background:#fff8fb;color:var(--text);border:1px solid rgba(119,62,91,.25);border-radius:11px;padding:11px 12px;min-width:0}
+.toolbar input{flex:1;min-width:180px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.section-head h2{margin:0;font-size:21px}
+.count{font-size:12px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.column{padding:15px;min-width:0}
+.column h3{margin:0 0 13px;display:flex;align-items:center;gap:8px;font-size:17px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.fresh .dot,.received .dot{background:var(--green)}
+.damage .dot,.notreceived .dot{background:var(--red)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{border:1px solid var(--line);background:rgba(255,255,255,.78);border-radius:14px;overflow:hidden;min-width:0}
+
+/* PHOTO FITTING */
+.item img,.placeholder{
+width:100%;height:180px;
+object-fit:contain;
+display:block;
+background:#f8e4ed
+}
+.item img,.pair-side img{cursor:zoom-in}
+.placeholder{display:grid;place-items:center;color:#a46d87;font-size:25px}
+
+.item-info{padding:12px}
+.item-name{
+font-size:17px;
+font-weight:800;
+line-height:1.35;
+overflow-wrap:anywhere
+}
+.item-desc{
+font-size:14px;
+color:#65495a;
+line-height:1.55;
+margin-top:7px;
+white-space:pre-wrap;
+overflow-wrap:anywhere
+}
+.slotno{font-size:11px;color:var(--muted);margin-top:5px}
+
+.empty{color:var(--muted);font-size:13px;padding:13px;text-align:center;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+.search-pairs{display:grid;grid-template-columns:1fr;gap:12px;grid-column:1/-1}
+.pair-card{padding:15px}
+.pair-title{font-weight:850;font-size:20px;margin:0 0 12px;overflow-wrap:anywhere}
+.pair-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair-side{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.75)}
+.pair-side img,.pair-placeholder{
+width:100%;height:210px;
+object-fit:contain;
+display:block;
+background:#f8e4ed
+}
+.pair-placeholder{display:grid;place-items:center;color:#a46d87;font-size:24px}
+.pair-label{font-size:14px;font-weight:850;padding:10px 10px 0}
+.pair-desc{font-size:14px;color:#65495a;line-height:1.55;padding:6px 10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.points-wrap{margin:18px 0}
+.points-wrap h3{margin:0 0 10px;font-size:18px}
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.point{padding:13px;min-height:92px}
+.point b{display:block;color:var(--blue);font-size:13px;margin-bottom:7px}
+.point p{font-size:14px;color:#65495a;white-space:pre-wrap;margin:0;line-height:1.5}
+
+.admin{padding:17px;margin-top:24px}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.admin h2{margin:0;font-size:18px}
+.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.admin-form input,.admin-form select,.admin-form textarea{width:100%}
+.admin-form .wide{grid-column:1/-1}
+.admin-form textarea{min-height:72px;resize:vertical}
+.hint,.status{font-size:12px;color:var(--muted);line-height:1.5}
+.status{margin-top:9px}
+.hidden{display:none!important}
+.footer{text-align:center;color:#8b6b7c;font-size:11px;margin-top:28px}
+
+/* FULL SCREEN PHOTO VIEWER */
+.photo-viewer{
+position:fixed;
+inset:0;
+z-index:10000;
+background:rgba(25,12,20,.94);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:55px 15px 20px;
+}
+.photo-viewer img{
+max-width:100%;
+max-height:100%;
+width:auto;
+height:auto;
+object-fit:contain;
+border-radius:8px;
+cursor:default;
+}
+.photo-close{
+position:absolute;
+top:14px;
+right:16px;
+width:44px;
+height:44px;
+border-radius:50%;
+background:rgba(255,255,255,.15);
+color:white;
+border:1px solid rgba(255,255,255,.4);
+font-size:25px;
+display:grid;
+place-items:center;
+padding:0;
+}
+.photo-close:hover{background:rgba(255,255,255,.3)}
+
+@media(max-width:720px){
+header{padding:15px}
+.receiving,.gallery{grid-template-columns:1fr}
+.points{grid-template-columns:repeat(2,1fr)}
+.admin-form{grid-template-columns:1fr}
+.admin-form .wide{grid-column:auto}
+.item img,.placeholder{height:155px}
+.pair-side img,.pair-placeholder{height:170px}
+.item-name{font-size:16px}
+.item-desc,.pair-desc{font-size:13px}
+.pair-title{font-size:19px}
+}
+@media(max-width:380px){
+.pair-photos{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="brand">RCIB ITEM CONDITION QC<small>CREATED BY SATYAM TRIPATHI</small></div>
+<button id="adminToggle">Admin login</button>
+</header>
+
+<main>
+<div class="intro">
+<div class="eyebrow">WAREHOUSE RECEIVING REFERENCE</div>
+<h1>Item condition guide</h1>
+<p class="sub">Search an item and compare the reference photos and descriptions.</p>
+</div>
+
+<section class="receiving">
+<button class="glass receive-card active" data-receive="IWIT">
+<div class="symbol">▣</div>
+<div class="big">IWIT</div>
+<p>10 photo slots · Fresh and Damage</p>
+</button>
+<button class="glass receive-card" data-receive="RWIT">
+<div class="symbol">◫</div>
+<div class="big">RWIT</div>
+<p>Inward Bulk · Damage Area · Bad IWIT</p>
+</button>
+</section>
+
+<div class="toolbar">
+<input id="search" placeholder="Search item name or description…" aria-label="Search items">
+<span class="count" id="resultCount"></span>
+</div>
+
+<div id="rwitTabs" class="tabs hidden">
+<button class="tab active" data-condition="Inward Bulk">Inward Bulk</button>
+<button class="tab" data-condition="Damage Area">Damage Area</button>
+<button class="tab" data-condition="Bad IWIT">Bad IWIT</button>
+</div>
+
+<div id="bulkTabs" class="tabs hidden">
+<button class="tab active" data-category="Food">Food</button>
+<button class="tab" data-category="Drinks">Drinks</button>
+<button class="tab" data-category="Packaged Item">Packaged Item</button>
+</div>
+
+<div class="section-head">
+<h2 id="galleryTitle">IWIT</h2>
+<span class="count" id="slotCount">10 slots · 5 per side</span>
+</div>
+
+<div id="pointsWrap" class="points-wrap hidden">
+<h3>Bad IWIT – QC points</h3>
+<div class="points" id="pointsGrid"></div>
+</div>
+
+<div class="gallery" id="gallery"></div>
+
+<section id="adminPanel" class="glass admin hidden">
+<div class="admin-top">
+<h2>Admin photo manager</h2>
+<button id="logoutBtn">Log out</button>
+</div>
+<p class="hint">Upload a photo into a numbered slot and add its item name and description. Employees can view all published entries. Keep your admin key private.</p>
+
+<form id="uploadForm" class="admin-form">
+<select id="upReceive" aria-label="Receive">
+<option>IWIT</option><option>RWIT</option>
+</select>
+<select id="upCondition" aria-label="Condition">
+<option>Inward Bulk</option><option>Damage Area</option><option>Bad IWIT</option>
+</select>
+<select id="upCategory" aria-label="Category">
+<option>Food</option><option>Drinks</option><option>Packaged Item</option><option>General</option>
+</select>
+<select id="upSide" aria-label="Side"></select>
+<select id="upSlot" aria-label="Slot"></select>
+<input id="upName" placeholder="Item name" required maxlength="100">
+<input id="upPhoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+<textarea id="upDescription" class="wide" placeholder="Description: what does this condition look like? (optional)" maxlength="4000"></textarea>
+<button class="primary wide" type="submit">Upload / replace photo slot</button>
+</form>
+
+<div class="hint" style="margin-top:12px">Bad IWIT QC points can also be edited below.</div>
+<div id="pointEditor" class="admin-form"></div>
+<button id="savePoints" class="primary" style="margin-top:10px">Save QC points</button>
+<div id="adminStatus" class="status">Log in to enable uploads.</div>
+</section>
+
+<div class="footer">RCIB ITEM CONDITION QC · CREATED BY SATYAM TRIPATHI</div>
+</main>
+
+<!-- PHOTO VIEWER -->
+<div id="photoViewer" class="photo-viewer hidden" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+<button id="photoClose" class="photo-close" aria-label="Close photo">×</button>
+<img id="largePhoto" src="" alt="Enlarged item photo">
+</div>
+
 <script>
-const API="https://rcib-api.st257633.workers.dev/api";let receive="IWIT",condition="Inward Bulk",category="Food",adminKey="",allItems=[],pointTexts=["Check point 1","Check point 2","Check point 3","Check point 4"];
+const API="https://rcib-api.st257633.workers.dev/api";
+let receive="IWIT",condition="Inward Bulk",category="Food",adminKey="",allItems=[],pointTexts=["Check point 1","Check point 2","Check point 3","Check point 4"];
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function config(){if(receive==="IWIT")return {sides:[["fresh","Fresh"],["damage","Damage"]],per:5,total:10};if(condition==="Damage Area")return {sides:[["received","Received"],["notreceived","Doesn't Receive"]],per:10,total:20};if(condition==="Bad IWIT")return {sides:[["received","Received"],["notreceived","Doesn't Receive"]],per:3,total:6};return {sides:[["fresh","Fresh"],["damage","Damage"]],per:10,total:20};}
-function render(){const c=config();$("galleryTitle").textContent=receive==="IWIT"?"IWIT":condition+(condition==="Inward Bulk"?" · "+category:"");$("slotCount").textContent=`${c.total} slots · ${c.per} per side`;const query=$("search").value.trim().toLowerCase();const current=allItems.filter(x=>x.receive===receive&&(receive!=="RWIT"||x.condition===condition)&&(receive!=="RWIT"||condition!=="Inward Bulk"||x.category===category));const matching=current.filter(x=>!query||(`${x.name} ${x.description||""}`).toLowerCase().includes(query));$("resultCount").textContent=matching.length+" matching photos";
-if(query){const groups=new Map();for(const item of matching){const key=String(item.name||"").trim().toLowerCase();if(!groups.has(key))groups.set(key,{name:item.name,items:[]});groups.get(key).items.push(item);}const sides=c.sides;const photo=(item,key)=>{const label=sides.find(x=>x[0]===key)?.[1]||key;return item?`<img src="${esc(item.photoUrl)}" alt="${esc(item.name)}" loading="lazy"><div class="pair-label">${esc(label)}</div><div class="pair-desc">${esc(item.description||"No description added yet")}</div>`:`<div class="pair-placeholder">＋</div><div class="pair-label">${esc(label)}</div><div class="pair-desc">Photo not uploaded yet</div>`;};const cards=[...groups.values()].map(g=>{const a=g.items.find(x=>x.side===sides[0][0]),b=g.items.find(x=>x.side===sides[1][0]);return `<article class="glass pair-card"><h3 class="pair-title">${esc(g.name)}</h3><div class="pair-photos"><div class="pair-side">${photo(a,sides[0][0])}</div><div class="pair-side">${photo(b,sides[1][0])}</div></div></article>`;}).join("");$("gallery").innerHTML=`<div class="search-pairs">${cards||'<div class="empty">No matching item found.</div>'}</div>`;}else{$("gallery").innerHTML=c.sides.map(([key,label])=>{const entries=current.filter(x=>x.side===key);let cards="";for(let i=1;i<=c.per;i++){const x=entries.find(v=>Number(v.slot_index)===i);cards+=`<article class="item">${x?`<img src="${esc(x.photoUrl)}" alt="${esc(x.name)}" loading="lazy">`:`<div class="placeholder">＋</div>`}<div class="item-info"><div class="item-name">${x?esc(x.name):"Photo slot available"}</div><div class="slotno">Slot ${String(i).padStart(2,"0")}</div><div class="item-desc">${x?esc(x.description||"No description added yet"):"Waiting for admin upload"}</div></div></article>`;}return `<section class="glass column ${key}"><h3><span class="dot"></span>${label}</h3><div class="items">${cards}</div></section>`;}).join("");}$("pointsWrap").classList.toggle("hidden",!(receive==="RWIT"&&condition==="Bad IWIT"));}
-async function load(){try{const [ir,pr]=await Promise.all([fetch(API+"/items"),fetch(API+"/points")]);if(!ir.ok)throw Error("Shared database unavailable");const id=await ir.json();allItems=id.items||[];if(pr.ok){const p=await pr.json();pointTexts=p.points||pointTexts;}render();renderPointTexts();}catch(e){$("gallery").innerHTML='<div class="empty">Cannot connect to shared storage. Check the Worker and ALLOWED_ORIGIN settings.</div>';}}
-function renderPointTexts(){$("pointsGrid").innerHTML=pointTexts.map((p,i)=>`<div class="glass point"><b>POINT ${i+1}</b><p>${esc(p)}</p></div>`).join("");if(adminKey)$("pointEditor").innerHTML=pointTexts.map((p,i)=>`<textarea data-point="${i}" placeholder="QC point ${i+1}">${esc(p)}</textarea>`).join("");}
-function updateUploadControls(){const r=$("upReceive").value,c=$("upCondition").value;$("upCondition").disabled=r==="IWIT";$("upCategory").disabled=r==="IWIT"||c!=="Inward Bulk";const count=r==="IWIT"?5:c==="Damage Area"?10:c==="Bad IWIT"?3:10;$("upSlot").innerHTML=Array.from({length:count},(_,i)=>`<option value="${i+1}">Photo slot ${i+1}</option>`).join("");const sides=r==="IWIT"||c==="Inward Bulk"?[["fresh","Fresh"],["damage","Damage"]]:[["received","Received"],["notreceived","Doesn't Receive"]];$("upSide").innerHTML=sides.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");}
-document.querySelectorAll("[data-receive]").forEach(b=>b.onclick=()=>{receive=b.dataset.receive;document.querySelectorAll("[data-receive]").forEach(x=>x.classList.toggle("active",x===b));$("rwitTabs").classList.toggle("hidden",receive!=="RWIT");$("bulkTabs").classList.toggle("hidden",receive!=="RWIT"||condition!=="Inward Bulk");render();});
-document.querySelectorAll("[data-condition]").forEach(b=>b.onclick=()=>{condition=b.dataset.condition;document.querySelectorAll("[data-condition]").forEach(x=>x.classList.toggle("active",x===b));$("bulkTabs").classList.toggle("hidden",condition!=="Inward Bulk");render();});
-document.querySelectorAll("[data-category]").forEach(b=>b.onclick=()=>{category=b.dataset.category;document.querySelectorAll("[data-category]").forEach(x=>x.classList.toggle("active",x===b));render();});
+
+function config(){
+if(receive==="IWIT")return {sides:[["fresh","Fresh"],["damage","Damage"]],per:5,total:10};
+if(condition==="Damage Area")return {sides:[["received","Received"],["notreceived","Doesn't Receive"]],per:10,total:20};
+if(condition==="Bad IWIT")return {sides:[["received","Received"],["notreceived","Doesn't Receive"]],per:3,total:6};
+return {sides:[["fresh","Fresh"],["damage","Damage"]],per:10,total:20};
+}
+
+function render(){
+const c=config();
+$("galleryTitle").textContent=receive==="IWIT"?"IWIT":condition+(condition==="Inward Bulk"?" · "+category:"");
+$("slotCount").textContent=`${c.total} slots · ${c.per} per side`;
+
+const query=$("search").value.trim().toLowerCase();
+
+const current=allItems.filter(x=>
+x.receive===receive &&
+(receive!=="RWIT"||x.condition===condition) &&
+(receive!=="RWIT"||condition!=="Inward Bulk"||x.category===category)
+);
+
+const matching=current.filter(x=>
+!query||(`${x.name} ${x.description||""}`).toLowerCase().includes(query)
+);
+
+$("resultCount").textContent=matching.length+" matching photos";
+
+if(query){
+const groups=new Map();
+
+for(const item of matching){
+const key=String(item.name||"").trim().toLowerCase();
+if(!groups.has(key))groups.set(key,{name:item.name,items:[]});
+groups.get(key).items.push(item);
+}
+
+const sides=c.sides;
+
+const photo=(item,key)=>{
+const label=sides.find(x=>x[0]===key)?.[1]||key;
+return item
+?`<img src="${esc(item.photoUrl)}" alt="${esc(item.name)}" loading="lazy"><div class="pair-label">${esc(label)}</div><div class="pair-desc">${esc(item.description||"No description added yet")}</div>`
+:`<div class="pair-placeholder">＋</div><div class="pair-label">${esc(label)}</div><div class="pair-desc">Photo not uploaded yet</div>`;
+};
+
+const cards=[...groups.values()].map(g=>{
+const a=g.items.find(x=>x.side===sides[0][0]);
+const b=g.items.find(x=>x.side===sides[1][0]);
+
+return `<article class="glass pair-card">
+<h3 class="pair-title">${esc(g.name)}</h3>
+<div class="pair-photos">
+<div class="pair-side">${photo(a,sides[0][0])}</div>
+<div class="pair-side">${photo(b,sides[1][0])}</div>
+</div>
+</article>`;
+}).join("");
+
+$("gallery").innerHTML=`<div class="search-pairs">${cards||'<div class="empty">No matching item found.</div>'}</div>`;
+
+}else{
+$("gallery").innerHTML=c.sides.map(([key,label])=>{
+const entries=current.filter(x=>x.side===key);
+let cards="";
+
+for(let i=1;i<=c.per;i++){
+const x=entries.find(v=>Number(v.slot_index)===i);
+
+cards+=`<article class="item">
+${x?`<img src="${esc(x.photoUrl)}" alt="${esc(x.name)}" loading="lazy">`:`<div class="placeholder">＋</div>`}
+<div class="item-info">
+<div class="item-name">${x?esc(x.name):"Photo slot available"}</div>
+<div class="slotno">Slot ${String(i).padStart(2,"0")}</div>
+<div class="item-desc">${x?esc(x.description||"No description added yet"):"Waiting for admin upload"}</div>
+</div>
+</article>`;
+}
+
+return `<section class="glass column ${key}">
+<h3><span class="dot"></span>${label}</h3>
+<div class="items">${cards}</div>
+</section>`;
+}).join("");
+}
+
+$("pointsWrap").classList.toggle("hidden",!(receive==="RWIT"&&condition==="Bad IWIT"));
+}
+
+async function load(){
+try{
+const [ir,pr]=await Promise.all([fetch(API+"/items"),fetch(API+"/points")]);
+if(!ir.ok)throw Error("Shared database unavailable");
+
+const id=await ir.json();
+allItems=id.items||[];
+
+if(pr.ok){
+const p=await pr.json();
+pointTexts=p.points||pointTexts;
+}
+
+render();
+renderPointTexts();
+
+}catch(e){
+$("gallery").innerHTML='<div class="empty">Cannot connect to shared storage. Check the Worker and ALLOWED_ORIGIN settings.</div>';
+}
+}
+
+function renderPointTexts(){
+$("pointsGrid").innerHTML=pointTexts.map((p,i)=>
+`<div class="glass point"><b>POINT ${i+1}</b><p>${esc(p)}</p></div>`
+).join("");
+
+if(adminKey){
+$("pointEditor").innerHTML=pointTexts.map((p,i)=>
+`<textarea data-point="${i}" placeholder="QC point ${i+1}">${esc(p)}</textarea>`
+).join("");
+}
+}
+
+function updateUploadControls(){
+const r=$("upReceive").value,c=$("upCondition").value;
+$("upCondition").disabled=r==="IWIT";
+$("upCategory").disabled=r==="IWIT"||c!=="Inward Bulk";
+
+const count=r==="IWIT"?5:c==="Damage Area"?10:c==="Bad IWIT"?3:10;
+
+$("upSlot").innerHTML=Array.from({length:count},(_,i)=>
+`<option value="${i+1}">Photo slot ${i+1}</option>`
+).join("");
+
+const sides=r==="IWIT"||c==="Inward Bulk"
+?[["fresh","Fresh"],["damage","Damage"]]
+:[["received","Received"],["notreceived","Doesn't Receive"]];
+
+$("upSide").innerHTML=sides.map(([v,l])=>
+`<option value="${v}">${l}</option>`
+).join("");
+}
+
+/* PHOTO CLICK: OPEN LARGE VIEW */
+$("gallery").addEventListener("click",e=>{
+const img=e.target.closest("img");
+if(!img)return;
+
+$("largePhoto").src=img.src;
+$("largePhoto").alt=img.alt||"Item photo";
+$("photoViewer").classList.remove("hidden");
+document.body.style.overflow="hidden";
+});
+
+/* CLOSE PHOTO */
+function closePhoto(){
+$("photoViewer").classList.add("hidden");
+$("largePhoto").src="";
+document.body.style.overflow="";
+}
+
+$("photoClose").onclick=closePhoto;
+
+$("photoViewer").addEventListener("click",e=>{
+if(e.target===$("photoViewer"))closePhoto();
+});
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"&&!$("photoViewer").classList.contains("hidden")){
+closePhoto();
+}
+});
+
+document.querySelectorAll("[data-receive]").forEach(b=>{
+b.onclick=()=>{
+receive=b.dataset.receive;
+document.querySelectorAll("[data-receive]").forEach(x=>x.classList.toggle("active",x===b));
+$("rwitTabs").classList.toggle("hidden",receive!=="RWIT");
+$("bulkTabs").classList.toggle("hidden",receive!=="RWIT"||condition!=="Inward Bulk");
+render();
+};
+});
+
+document.querySelectorAll("[data-condition]").forEach(b=>{
+b.onclick=()=>{
+condition=b.dataset.condition;
+document.querySelectorAll("[data-condition]").forEach(x=>x.classList.toggle("active",x===b));
+$("bulkTabs").classList.toggle("hidden",condition!=="Inward Bulk");
+render();
+};
+});
+
+document.querySelectorAll("[data-category]").forEach(b=>{
+b.onclick=()=>{
+category=b.dataset.category;
+document.querySelectorAll("[data-category]").forEach(x=>x.classList.toggle("active",x===b));
+render();
+};
+});
+
 $("search").oninput=render;
-$("adminToggle").onclick=()=>{if(adminKey){$("adminPanel").classList.toggle("hidden");return;}const key=prompt("Enter admin key:");if(key){adminKey=key;$("adminPanel").classList.remove("hidden");$("adminStatus").textContent="Admin panel open. Key is checked when saving.";$("adminToggle").textContent="Admin panel";renderPointTexts();}};
-$("logoutBtn").onclick=()=>{adminKey="";$("adminPanel").classList.add("hidden");$("adminToggle").textContent="Admin login";$("adminStatus").textContent="Log in to enable uploads.";$("uploadForm").reset();updateUploadControls();$("pointEditor").innerHTML="";};
-$("upReceive").onchange=updateUploadControls;$("upCondition").onchange=updateUploadControls;
-$("uploadForm").onsubmit=async e=>{e.preventDefault();if(!adminKey)return;const file=$("upPhoto").files[0];if(!file)return;const fd=new FormData();fd.append("photo",file);fd.append("receive",$("upReceive").value);fd.append("condition",$("upCondition").value);fd.append("category",$("upCategory").value);fd.append("side",$("upSide").value);fd.append("slotIndex",$("upSlot").value);fd.append("name",$("upName").value.trim());fd.append("description",$("upDescription").value.trim());$("adminStatus").textContent="Uploading photo…";try{const r=await fetch(API+"/items",{method:"POST",headers:{"x-admin-key":adminKey},body:fd});const d=await r.json();if(!r.ok)throw Error(d.error||"Upload failed");$("adminStatus").textContent="Photo and description saved.";$("upPhoto").value="";$("upName").value="";$("upDescription").value="";await load();}catch(err){$("adminStatus").textContent=err.message;}};
-$("savePoints").onclick=async()=>{const values=[...$("pointEditor").querySelectorAll("[data-point]")].map(x=>x.value.trim());try{const r=await fetch(API+"/points",{method:"POST",headers:{"content-type":"application/json","x-admin-key":adminKey},body:JSON.stringify({points:values})});const d=await r.json();if(!r.ok)throw Error(d.error||"Save failed");pointTexts=values;renderPointTexts();$("adminStatus").textContent="QC points saved.";}catch(e){$("adminStatus").textContent=e.message;}};
-updateUploadControls();load();
-</script></body></html>
+
+$("adminToggle").onclick=()=>{
+if(adminKey){
+$("adminPanel").classList.toggle("hidden");
+return;
+}
+const key=prompt("Enter admin key:");
+if(key){
+adminKey=key;
+$("adminPanel").classList.remove("hidden");
+$("adminStatus").textContent="Admin panel open. Key is checked when saving.";
+$("adminToggle").textContent="Admin panel";
+renderPointTexts();
+}
+};
+
+$("logoutBtn").onclick=()=>{
+adminKey="";
+$("adminPanel").classList.add("hidden");
+$("adminToggle").textContent="Admin login";
+$("adminStatus").textContent="Log in to enable uploads.";
+$("uploadForm").reset();
+updateUploadControls();
+$("pointEditor").innerHTML="";
+};
+
+$("upReceive").onchange=updateUploadControls;
+$("upCondition").onchange=updateUploadControls;
+
+$("uploadForm").onsubmit=async e=>{
+e.preventDefault();
+if(!adminKey)return;
+
+const file=$("upPhoto").files[0];
+if(!file)return;
+
+const fd=new FormData();
+fd.append("photo",file);
+fd.append("receive",$("upReceive").value);
+fd.append("condition",$("upCondition").value);
+fd.append("category",$("upCategory").value);
+fd.append("side",$("upSide").value);
+fd.append("slotIndex",$("upSlot").value);
+fd.append("name",$("upName").value.trim());
+fd.append("description",$("upDescription").value.trim());
+
+$("adminStatus").textContent="Uploading photo…";
+
+try{
+const r=await fetch(API+"/items",{
+method:"POST",
+headers:{"x-admin-key":adminKey},
+body:fd
+});
+
+const d=await r.json();
+if(!r.ok)throw Error(d.error||"Upload failed");
+
+$("adminStatus").textContent="Photo and description saved.";
+$("upPhoto").value="";
+$("upName").value="";
+$("upDescription").value="";
+await load();
+
+}catch(err){
+$("adminStatus").textContent=err.message;
+}
+};
+
+$("savePoints").onclick=async()=>{
+const values=[...$("pointEditor").querySelectorAll("[data-point]")].map(x=>x.value.trim());
+
+try{
+const r=await fetch(API+"/points",{
+method:"POST",
+headers:{
+"content-type":"application/json",
+"x-admin-key":adminKey
+},
+body:JSON.stringify({points:values})
+});
+
+const d=await r.json();
+if(!r.ok)throw Error(d.error||"Save failed");
+
+pointTexts=values;
+renderPointTexts();
+$("adminStatus").textContent="QC points saved.";
+
+}catch(e){
+$("adminStatus").textContent=e.message;
+}
+};
+
+updateUploadControls();
+load();
+</script>
+</body>
+</html>
